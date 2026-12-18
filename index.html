@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Experimental Indian stock market machine-learning research dashboard.">
+  <title>Indian Stock ML Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 44 25 31l9 7 18-21' fill='none' stroke='%2349d6a0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Indian Stock ML home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>MARKET<span>LAB</span></strong><small>INDIA / ML RESEARCH</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#analysis"><span class="nav-icon">⌁</span> Stock analysis</a>
+        <a class="nav-item" href="#trade-plan"><span class="nav-icon">◎</span> Trade planner</a>
+        <a class="nav-item" href="#models"><span class="nav-icon">◈</span> Model registry</a>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="mini-orbit"><span></span><i></i></div>
+        <div class="sidebar-card-title">Research mode</div>
+        <p>Signals are experimental model outputs. Nothing here places an order.</p>
+        <span class="research-chip"><span class="pulse-dot"></span> PAPER / RESEARCH ONLY</span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="side-footer-line"></div>
+        <div class="sidebar-foot-row"><span class="foot-dot"></span><span>Model package v1.0-research</span></div>
+        <div class="sidebar-foot-row muted">Built for NSE daily data</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark small"><span></span><span></span><span></span><span></span></span>
+          <strong>MARKET<span>LAB</span></strong>
+        </div>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="connectionPill"><span class="connection-dot"></span><span id="connectionText">Checking API</span></div>
+          <div class="topbar-date" id="localDate">INDIA · DAILY MARKET DATA</div>
+          <div class="avatar">ML</div>
+        </div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> MACHINE LEARNING / NSE EQUITIES</div>
+          <h1>Indian Stock <span>ML Analytics</span></h1>
+          <p class="page-subtitle">Machine Learning Powered Market Research Platform</p>
+        </div>
+        <div class="heading-meta">
+          <span class="meta-label">DATA SOURCE</span>
+          <strong><span class="source-dot"></span> Yahoo Finance · Daily</strong>
+          <small id="lastRefresh">Waiting for first analysis</small>
+        </div>
+      </section>
+
+      <section class="warning-banner" role="note">
+        <div class="warning-icon">!</div>
+        <div><strong>Experimental research system</strong><span>Raw model scores are not calibrated probabilities. Historical results do not guarantee future performance. Use for research and paper trading only.</span></div>
+        <span class="banner-tag">NO LIVE ORDERS</span>
+      </section>
+
+      <section class="overview-grid" aria-label="Overview metrics">
+        <article class="metric-card capital-card">
+          <div class="metric-top"><span class="metric-label">PAPER CAPITAL</span><span class="metric-icon">₹</span></div>
+          <div class="metric-value" id="capitalMetric">₹15,000</div>
+          <div class="metric-foot"><span class="metric-accent"></span> Editable planning assumption</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">SELECTED STOCK</span><span class="metric-icon">⌖</span></div>
+          <div class="metric-value metric-stock" id="selectedStockMetric">RELIANCE</div>
+          <div class="metric-foot" id="selectedIndustryMetric">NSE · Waiting for data</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">REFERENCE PRICE</span><span class="metric-icon">↗</span></div>
+          <div class="metric-value" id="referencePriceMetric">—</div>
+          <div class="metric-foot">Latest available adjusted close</div>
+        </article>
+        <article class="metric-card score-metric">
+          <div class="metric-top"><span class="metric-label">TARGET MODEL SCORE</span><span class="metric-icon">◉</span></div>
+          <div class="metric-value" id="targetScoreMetric">—</div>
+          <div class="metric-foot" id="horizonMetric">Selected model horizon · —</div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="analysis">
+        <article class="panel analyzer-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">01 / MODEL INPUT</div><h2>Analyze a stock</h2></div>
+            <span class="panel-step">SIGNAL ENGINE</span>
+          </div>
+          <form id="analysisForm">
+            <label class="field-label" for="stockSelect">NSE STOCK</label>
+            <div class="select-wrap"><select id="stockSelect" required><option value="RELIANCE.NS">RELIANCE.NS · Reliance Industries</option></select><span class="select-chevron">⌄</span></div>
+            <div class="field-two">
+              <div>
+                <label class="field-label" for="algorithmSelect">ALGORITHM</label>
+                <div class="select-wrap"><select id="algorithmSelect"><option value="xgboost">XGBoost</option><option value="random_forest">Random Forest</option></select><span class="select-chevron">⌄</span></div>
+              </div>
+              <div>
+                <label class="field-label" for="horizonSelect">HOLDING HORIZON</label>
+                <div class="select-wrap"><select id="horizonSelect"><option value="5">5 trading days</option><option value="10">10 trading days</option><option value="20">20 trading days</option></select><span class="select-chevron">⌄</span></div>
+              </div>
+            </div>
+            <label class="field-label" for="entryInput">PLANNED ENTRY PRICE <span class="optional-label">OPTIONAL</span></label>
+            <div class="input-with-prefix"><span>₹</span><input id="entryInput" type="number" min="0.01" step="0.01" placeholder="Leave blank to use reference close"></div>
+            <div class="field-hint">Use your intended entry price, or leave blank for an illustrative reference-price plan.</div>
+            <button class="primary-button" id="analyzeButton" type="submit"><span class="button-spark">✳</span><span id="analyzeButtonText">Run model analysis</span><span class="button-arrow">→</span></button>
+          </form>
+          <div class="analyzer-foot"><span class="shield-icon">◇</span> Uses the saved model schema · No model retraining</div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading chart-heading">
+            <div><div class="section-kicker">02 / PRICE HISTORY</div><h2 id="chartTitle">RELIANCE.NS <span>· Daily</span></h2></div>
+            <div class="chart-controls"><span class="chart-legend"><i class="legend-close"></i> Close</span><span class="chart-legend"><i class="legend-sma"></i> SMA 20</span><span class="chart-legend"><i class="legend-sma50"></i> SMA 50</span></div>
+          </div>
+          <div class="chart-info-row"><span id="chartDateRange">Awaiting market history</span><span class="chart-basis">ADJUSTED OHLC</span></div>
+          <div class="chart-canvas-wrap"><canvas id="priceChart" aria-label="Daily stock price history"></canvas><div class="chart-empty" id="chartEmpty">Run an analysis to load daily price history.</div></div>
+        </article>
+      </section>
+
+      <section class="panel signal-panel">
+        <div class="panel-heading signal-heading">
+          <div><div class="section-kicker">03 / MODEL OUTPUT</div><h2>Prediction signal</h2></div>
+          <div class="signal-badges"><span class="badge badge-neutral" id="modelBadge">XGBOOST</span><span class="badge badge-neutral" id="dateBadge">NO DATA</span></div>
+        </div>
+        <div class="signal-layout">
+          <div class="signal-primary" id="signalPrimary">
+            <div class="signal-orbit"><span class="orbit-dot"></span><div class="orbit-inner">◎</div></div>
+            <div class="signal-outcome" id="predictedOutcome">Awaiting analysis</div>
+            <div class="signal-description" id="signalDescription">Select a stock and run the saved model.</div>
+            <div class="watch-status" id="watchStatus"><span class="watch-dot"></span> No signal generated</div>
+          </div>
+          <div class="score-breakdown">
+            <div class="score-title-row"><strong>RAW MODEL SCORES</strong><span>Not calibrated probabilities</span></div>
+            <div class="score-row"><div class="score-name"><i class="score-dot stop"></i> STOP</div><div class="score-track"><span class="score-fill stop-fill" id="stopBar" style="width:0%"></span></div><strong class="score-number" id="stopScore">—</strong></div>
+            <div class="score-row"><div class="score-name"><i class="score-dot time"></i> TIME EXPIRY</div><div class="score-track"><span class="score-fill time-fill" id="timeBar" style="width:0%"></span></div><strong class="score-number" id="timeScore">—</strong></div>
+            <div class="score-row"><div class="score-name"><i class="score-dot target"></i> TARGET</div><div class="score-track"><span class="score-fill target-fill" id="targetBar" style="width:0%"></span></div><strong class="score-number" id="targetScore">—</strong></div>
+            <div class="threshold-row"><span>Validation-selected TARGET score threshold</span><strong id="thresholdValue">—</strong></div>
+            <p class="score-explainer">The model outputs are raw class scores. They must not be read as calibrated chances of profit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel trade-panel" id="trade-plan">
+        <div class="panel-heading">
+          <div><div class="section-kicker">04 / RISK & POSITION PLANNING</div><h2>Trade planning calculator</h2></div>
+          <span class="panel-step">ILLUSTRATIVE · LONG ONLY</span>
+        </div>
+        <div class="trade-levels-grid">
+          <div class="level-card entry-level"><span class="level-label">PLANNED ENTRY</span><strong id="planEntry">—</strong><small>Reference or manual input</small></div>
+          <div class="level-card target-level"><span class="level-label">INDICATIVE TARGET</span><strong id="planTarget">—</strong><small>Entry + 2 × ATR%</small></div>
+          <div class="level-card stop-level"><span class="level-label">INDICATIVE STOP-LOSS</span><strong id="planStop">—</strong><small>Entry − 1 × ATR%</small></div>
+          <div class="level-card ratio-level"><span class="level-label">PLANNING RISK / REWARD</span><strong id="planRR">—</strong><small>Formula-derived ratio</small></div>
+        </div>
+        <div class="trade-note"><span class="note-icon">i</span><span>Entry, target and stop are ATR-derived planning levels using adjusted historical prices. They are not model-predicted guaranteed prices or executable NSE quotes.</span></div>
+      </section>
+
+      <section class="portfolio-grid">
+        <article class="panel portfolio-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">05 / CAPITAL CONTROLS</div><h2>Portfolio settings</h2></div>
+            <span class="panel-step">EDITABLE</span>
+          </div>
+          <div class="portfolio-fields">
+            <div><label class="field-label" for="capitalInput">STARTING CAPITAL</label><div class="input-with-prefix"><span>₹</span><input id="capitalInput" type="number" min="1" step="500" value="15000"></div></div>
+            <div><label class="field-label" for="positionsInput">MAX POSITIONS</label><input class="plain-input" id="positionsInput" type="number" min="1" max="20" step="1" value="5"></div>
+            <div><label class="field-label" for="riskInput">PLANNED RISK / TRADE</label><div class="input-with-suffix"><input id="riskInput" type="number" min="0.1" max="5" step="0.1" value="1"><span>%</span></div></div>
+            <div><label class="field-label" for="allocationInput">MAX ALLOCATION / POSITION</label><div class="input-with-suffix"><input id="allocationInput" type="number" min="1" max="100" step="1" value="20"><span>%</span></div></div>
+          </div>
+          <div class="portfolio-foot"><span class="soft-dot"></span> Planning values are stored in this page session only.</div>
+        </article>
+
+        <article class="panel sizing-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">06 / POSITION SIZING</div><h2>Illustrative allocation</h2></div>
+            <span class="panel-step">NO ORDER ROUTING</span>
+          </div>
+          <div class="sizing-main"><div><span class="sizing-label">SUGGESTED QUANTITY</span><strong id="suggestedQty">—</strong><small>Shares (whole units)</small></div><div class="allocation-ring" id="allocationRing"><div><strong id="allocationPct">—</strong><small>of capital</small></div></div></div>
+          <div class="sizing-stats">
+            <div><span>Risk budget</span><strong id="riskBudget">—</strong></div>
+            <div><span>Capital allocation</span><strong id="capitalAllocation">—</strong></div>
+            <div><span>Maximum loss at stop</span><strong id="maxLoss">—</strong></div>
+            <div><span>Indicative target upside</span><strong id="targetUpside">—</strong></div>
+          </div>
+          <div class="sizing-foot" id="sizingFoot">Run an analysis to calculate indicative share quantity.</div>
+        </article>
+      </section>
+
+      <section class="panel registry-panel" id="models">
+        <div class="panel-heading">
+          <div><div class="section-kicker">07 / DEPLOYED ARTIFACTS</div><h2>Model registry</h2></div>
+          <span class="registry-version" id="modelVersion">V1.0-RESEARCH</span>
+        </div>
+        <div class="model-table-wrap"><table class="model-table"><thead><tr><th>ALGORITHM</th><th>HORIZON</th><th>MODEL INPUTS</th><th>STATUS</th></tr></thead><tbody id="modelRegistryBody"><tr><td colspan="4" class="empty-cell">Loading saved model metadata…</td></tr></tbody></table></div>
+        <div class="registry-foot"><span>66 market / technical features + 15 industry indicators per estimator</span><span>Original artifacts · No retraining</span></div>
+      </section>
+
+      <footer class="page-footer">
+        <div><strong>MARKETLAB</strong><span>Indian Stock ML Analytics</span></div>
+        <p>Research and paper-trading interface only. Not investment advice. No broker integration or automated trading.</p>
+        <span class="footer-build">MODEL PACKAGE V1.0</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
